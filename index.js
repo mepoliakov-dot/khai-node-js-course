@@ -1,19 +1,22 @@
-const http = require('node:http');
+import { createServer } from 'node:http';
 
-const port = 3000;
-const homePage = '<h1>Hello World!</h1><h2>My name is mepoliakov-dot</h2>';
-const pages = new Map([
-  ['/about', '<h1>about us page</h1>'],
-  ['/contact', '<h1>contact us page</h1>'],
-]);
+function renderPage(path) {
+  switch (path) {
+    case '/about':
+      return '<h1>about us page</h1>';
+    case '/contact':
+      return '<h1>contact us page</h1>';
+    default:
+      return '<h1>Hello World!</h1><h2>My name is mepoliakov-dot</h2>';
+  }
+}
 
-const server = http.createServer((request, response) => {
-  const [pathname] = request.url.split('?', 1);
-
-  response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  response.end(pages.get(pathname) ?? homePage);
+const site = createServer((req, res) => {
+  const path = req.url.split('?')[0];
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.end(renderPage(path));
 });
 
-server.listen(port, '127.0.0.1', () => {
-  console.log('Server started at http://localhost:3000/');
+site.listen(3000, '127.0.0.1', () => {
+  console.log('HTTP site ready on port 3000');
 });
