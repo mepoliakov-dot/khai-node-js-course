@@ -1,5 +1,5 @@
-FROM nginx
-RUN rm -rf /usr/share/nginx/html/*
-COPY index.html /usr/share/nginx/html/index.html
+FROM nginx:alpine
+WORKDIR /usr/share/nginx/html
+RUN rm -f index.html 50x.html
+COPY index.html ./
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
