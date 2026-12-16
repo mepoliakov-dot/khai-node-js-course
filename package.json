@@ -1,0 +1,12 @@
+{
+  "name": "khai-node-js-course",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Render home, about and contact pages with Node HTTP",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "mepoliakov-dot"
+}
